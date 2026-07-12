@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import logo from '../assets/logo.svg';
 
@@ -10,8 +11,12 @@ const links = [
 ];
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className="navbar">
+    <header className={`navbar ${menuOpen ? 'open' : ''}`}>
       <div className="brand-logo">
         <img src={logo} alt="Leszarians logo" className="logo-image" />
         <div>
@@ -19,9 +24,27 @@ function Navbar() {
           <div className="brand-subtitle">Bioresearch</div>
         </div>
       </div>
-      <nav>
+
+      <button
+        type="button"
+        className="menu-toggle"
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
         {links.map((link) => (
-          <NavLink key={link.to} to={link.to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+          <NavLink
+            key={link.to}
+            to={link.to}
+            onClick={closeMenu}
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
             {link.label}
           </NavLink>
         ))}
